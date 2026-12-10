@@ -20,7 +20,6 @@ durante la asignatura de Graficación.
 
 - HTML5
 - CSS3
-- JavaScript
 - GitHub
 - GitHub Pages
 
@@ -40,7 +39,6 @@ graficacion_portafolio_miguel_may_nah/
 │
 ├── index.html
 ├── style.css
-├── script.js
 ├── README.md
 └── img/
 ```
