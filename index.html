@@ -1,69 +1,374 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graficación | ISC</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Portafolio académico de Miguel May Nah, estudiante de Ingeniería en Sistemas Computacionales.">
+    <meta name="author" content="Miguel May Nah">
+    <title>Portafolio | Miguel May Nah</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <header>
-        <h1>Portafolio web de Prácticas - Graficación</h1>
-        <p><strong>Alumno:</strong> Miguel A. May Nah | <strong>Matrícula:</strong> 251k0044</p>
-        <p>Ingeniería en Sistemas Computacionales - 3er Semestre</p>
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#inicio" class="logo">
+                <span class="logo-icon">MM</span>
+                <span>MIGUEL MAY <strong>NAH</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menú" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#actividades">Actividades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <button class="theme-toggle" id="theme-toggle"
+                aria-label="Cambiar tema" title="Cambiar tema">☀</button>
+        </nav>
     </header>
 
     <main>
-        <section class="unidad-seccion">
-            <h2>Unidad 1: Introducción a los ambientes de graficación</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.1: Primitivas</h3>
-                    <p>Modelado geométrico estático de un logotipo institucional mediante primitivas bidimensionales aplicadas en p5.js.</p>
-                    <a href="https://editor.p5js.org/Miguel-May-Nah/full/XvP2NFsfE" target="_blank" class="btn-enlace">Ver Proyecto 2D</a>
+
+        <!-- INICIO -->
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="eyebrow">
+                        PORTAFOLIO ACADÉMICO | GRAFICACIÓN
+                    </span>
+
+                    <h1>
+                        Hola, soy <span>Miguel May Nah</span>
+                    </h1>
+
+                    <h2>Estudiante de Ingeniería en Sistemas Computacionales</h2>
+
+                    <p>
+                        Bienvenido a mi portafolio académico. Aquí encontrarás
+                        mis actividades, prácticas y proyectos desarrollados
+                        durante la asignatura de Graficación.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#proyectos" class="btn btn-primary">
+                            Explorar proyectos →
+                        </a>
+
+                        <a href="#sobre-mi" class="btn btn-outline">
+                            Conocer más
+                        </a>
+                    </div>
+
+                    <div class="hero-info">
+                        <div>
+                            <strong>03</strong>
+                            <span>Semestre</span>
+                        </div>
+                        <div>
+                            <strong>ISC</strong>
+                            <span>Carrera</span>
+                        </div>
+                        <div>
+                            <strong>2026</strong>
+                            <span>Ciclo académico</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.2: Colores</h3>
-                    <p>Aplicación de los formatos para uso de colores en el lienzo.</p>
-                    <a href="#" target="_blank" class="btn-enlace">Ver Proyecto</a>
-                </div>
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.3: Arte Digital</h3>
-                    <p>Explicar la importancia del diseño de aplicaciones gráficas. Conocer los requerimientos necesarios de software y hardware para el desarrollo de proyectos gráficos. Relacionar y aplicar los conocimientos matemáticos previos necesarios para el diseño de gráficos. Identificar y analizar diversas herramientas pertinentes para la creación de una simulación sectorizada o animada.</p>
-                    <a href="https://editor.p5js.org/Miguel-May-Nah/full/RjqhZv1Df" target="_blank" class="btn-enlace">Ver Proyecto</a>
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="visual-top">
+                            <span>MI PERFIL ACADÉMICO</span>
+                            <span class="status-dot"></span>
+                        </div>
+
+                        <div class="avatar">MMN</div>
+
+                        <h3>Miguel May Nah</h3>
+                        <p>Ingeniería en Sistemas Computacionales</p>
+
+                        <div class="visual-line"></div>
+
+                        <div class="visual-data">
+                            <span>Matrícula</span>
+                            <strong>251K0044</strong>
+                        </div>
+
+                        <div class="visual-data">
+                            <span>Asignatura</span>
+                            <strong>Graficación</strong>
+                        </div>
+
+                        <div class="visual-data">
+                            <span>Semestre</span>
+                            <strong>3er semestre</strong>
+                        </div>
+                    </div>
+
+                    <div class="floating-symbol symbol-one">{"{}"}</div>
+                    <div class="floating-symbol symbol-two">01</div>
                 </div>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 1.4: Evaluación Práctica</h3>
-                    <p>Comparar el uso de P5.js frente a otras herramientas de desarrollo gráfico en entornos web (Processing, HTML Canvas tradicional, CSS, entre otras), identificando sus diferencias en sintaxis, control de lienzo, primitivas y propiedades visuales.</p>
-                    <a href="https://drive.google.com/drive/folders/16qf9J2fbWdt35idkxJclojxdUsM0ujt4?usp=drive_link" target="_blank" class="btn-enlace">Ver Proyecto</a>
+            </div>
+        </section>
+
+        <!-- SOBRE MI -->
+        <section class="section container" id="sobre-mi">
+            <div class="section-heading">
+                <span class="eyebrow">CONÓCEME</span>
+                <h2>Sobre <span>mí</span></h2>
+                <p>Mi formación y trayectoria académica.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Aprendiendo y creando con tecnología</h3>
+
+                    <p>
+                        Soy Miguel May Nah, estudiante de Ingeniería en
+                        Sistemas Computacionales. Este espacio está dedicado
+                        a presentar mi aprendizaje y los trabajos realizados
+                        durante mi formación académica.
+                    </p>
+
+                    <p>
+                        A través de la asignatura de Graficación desarrollo
+                        conocimientos relacionados con la representación
+                        gráfica, el diseño visual y las herramientas
+                        tecnológicas.
+                    </p>
+
+                    <p>
+                        Mi objetivo es fortalecer mis habilidades y aplicar
+                        los conocimientos adquiridos en proyectos prácticos.
+                    </p>
+                </div>
+
+                <div class="academic-card">
+                    <h3>Información académica</h3>
+
+                    <div class="academic-item">
+                        <span>Nombre completo</span>
+                        <strong>Miguel May Nah</strong>
+                    </div>
+
+                    <div class="academic-item">
+                        <span>Matrícula</span>
+                        <strong>251K0044</strong>
+                    </div>
+
+                    <div class="academic-item">
+                        <span>Carrera</span>
+                        <strong>Ingeniería en Sistemas Computacionales</strong>
+                    </div>
+
+                    <div class="academic-item">
+                        <span>Semestre</span>
+                        <strong>3er semestre</strong>
+                    </div>
+
+                    <div class="academic-item">
+                        <span>Asignatura</span>
+                        <strong>Graficación</strong>
+                    </div>
+
+                    <div class="academic-item">
+                        <span>Docente</span>
+                        <strong>MTI. Paloma Gongora Sabido</strong>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="unidad-seccion">
-            <h2>Unidad 2: Graficación 2D</h2>
-            <div class="grid-actividades">
-                
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.1: Traslación</h3>
-                    <p>usando las funciones nuevas se crea una imagen que convina movimineto conforme al origen y la rotacion de estos..</p>
-                    <a href="https://editor.p5js.org/Miguel-May-Nah/full/JuHqzWKiz" target="_blank" class="btn-enlace">Ver Proyecto</a>
+        <!-- ACTIVIDADES -->
+        <section class="section section-alt" id="actividades">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">MI APRENDIZAJE</span>
+                    <h2>Actividades de <span>Graficación</span></h2>
+                    <p>Espacio destinado a las actividades desarrolladas durante el curso.</p>
                 </div>
 
-                <div class="tarjeta-actividad">
-                    <h3>Actividad 2.2: Mini-Proyecto</h3>
-                    <p>Réplica de un videojuego clásico aplicando Programación Orientada a Objetos, lógica de colisiones y vectores.</p>
-                    <a href="https://editor.p5js.org/Miguel-May-Nah/full/JuHqzWKiz" target="_blank" class="btn-enlace">Jugar Ahora</a>
+                <div class="cards-grid">
+                    <article class="activity-card">
+                        <div class="card-icon">01</div>
+                        <span class="card-tag">ACTIVIDAD 01</span>
+                        <h3>Fundamentos de Graficación</h3>
+                        <p>
+                            Introducción a los conceptos fundamentales
+                            de la representación gráfica por computadora.
+                        </p>
+                        <span class="card-status">Espacio para actividad</span>
+                    </article>
+
+                    <article class="activity-card">
+                        <div class="card-icon">02</div>
+                        <span class="card-tag">ACTIVIDAD 02</span>
+                        <h3>Gráficos y transformaciones</h3>
+                        <p>
+                            Desarrollo de ejercicios relacionados con
+                            elementos gráficos y transformaciones.
+                        </p>
+                        <span class="card-status">Espacio para actividad</span>
+                    </article>
+
+                    <article class="activity-card">
+                        <div class="card-icon">03</div>
+                        <span class="card-tag">ACTIVIDAD 03</span>
+                        <h3>Modelado y visualización</h3>
+                        <p>
+                            Exploración de técnicas para representar
+                            objetos y escenarios digitales.
+                        </p>
+                        <span class="card-status">Espacio para actividad</span>
+                    </article>
                 </div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section class="section container" id="proyectos">
+            <div class="section-heading">
+                <span class="eyebrow">TRABAJOS REALIZADOS</span>
+                <h2>Mis <span>proyectos</span></h2>
+                <p>Una colección de trabajos y prácticas académicas.</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-art art-one">
+                        <span>PROYECTO 01</span>
+                        <div class="art-shape">◇</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="card-tag">GRAFICACIÓN</span>
+                        <h3>Proyecto académico 01</h3>
+                        <p>
+                            Aquí se podrá agregar la descripción
+                            de uno de tus trabajos.
+                        </p>
+                        <span class="project-link">Próximamente ↗</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-art art-two">
+                        <span>PROYECTO 02</span>
+                        <div class="art-shape">◈</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="card-tag">DISEÑO DIGITAL</span>
+                        <h3>Proyecto académico 02</h3>
+                        <p>
+                            Espacio para mostrar imágenes, resultados
+                            y explicaciones de tus prácticas.
+                        </p>
+                        <span class="project-link">Próximamente ↗</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-art art-three">
+                        <span>PROYECTO 03</span>
+                        <div class="art-shape">⌘</div>
+                    </div>
+                    <div class="project-content">
+                        <span class="card-tag">DESARROLLO</span>
+                        <h3>Proyecto académico 03</h3>
+                        <p>
+                            Espacio para incorporar un nuevo proyecto
+                            de la asignatura.
+                        </p>
+                        <span class="project-link">Próximamente ↗</span>
+                    </div>
+                </article>
 
             </div>
         </section>
+
+        <!-- TECNOLOGIAS -->
+        <section class="section section-alt" id="tecnologias">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">HERRAMIENTAS</span>
+                    <h2>Tecnologías <span>utilizadas</span></h2>
+                    <p>Herramientas empleadas para desarrollar este portafolio.</p>
+                </div>
+
+                <div class="technology-grid">
+                    <div class="technology-item">
+                        <span class="technology-icon html-icon">5</span>
+                        <strong>HTML5</strong>
+                        <small>Estructura web</small>
+                    </div>
+
+                    <div class="technology-item">
+                        <span class="technology-icon css-icon">3</span>
+                        <strong>CSS3</strong>
+                        <small>Diseño y estilos</small>
+                    </div>
+
+                    <div class="technology-item">
+                        <span class="technology-icon js-icon">JS</span>
+                        <strong>JavaScript</strong>
+                        <small>Interactividad</small>
+                    </div>
+
+                    <div class="technology-item">
+                        <span class="technology-icon git-icon">◆</span>
+                        <strong>GitHub</strong>
+                        <small>Control y publicación</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="section container" id="contacto">
+            <div class="contact-card">
+                <span class="eyebrow">PORTAFOLIO ACADÉMICO</span>
+                <h2>Gracias por visitar <span>mi portafolio</span></h2>
+                <p>
+                    Este espacio representa parte de mi aprendizaje
+                    y desarrollo durante mi formación profesional.
+                </p>
+                <a href="#inicio" class="btn btn-primary">
+                    Volver al inicio ↑
+                </a>
+            </div>
+        </section>
+
     </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <strong>Miguel May Nah</strong>
+                <p>Ingeniería en Sistemas Computacionales</p>
+            </div>
+
+            <p>
+                © <span id="current-year"></span>
+                | Portafolio académico | Graficación
+            </p>
+        </div>
+    </footer>
+
+    <button id="back-top" class="back-top" aria-label="Volver arriba">↑</button>
 
 </body>
 </html>
