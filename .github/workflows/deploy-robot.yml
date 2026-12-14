@@ -1,5 +1,4 @@
 
-
 name: Publicar proyectos de Graficacion
 
 on:
@@ -38,12 +37,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar dependencias de Three.js
-        working-directory: TEMA 4/AA3.2 Escena
+      - name: Instalar dependencias
+        working-directory: TEMA 4/AA 3.2 Escena 3D
         run: npm install
 
-      - name: Construir proyecto Three.js
-        working-directory: TEMA 4/AA3.2 Escena
+      - name: Construir proyecto
+        working-directory: TEMA 4/AA 3.2 Escena 3D
         run: npm run build
 
       - name: Preparar archivos del sitio
@@ -53,17 +52,17 @@ jobs:
 
       - name: Copiar proyecto compilado
         run: |
-          mkdir -p "public/TEMA 4/AA3.2 Escena"
-          cp -a "TEMA 4/AA3.2 Escena/dist/." "public/TEMA 4/AA3.2 Escena/"
+          mkdir -p "public/TEMA 4/AA 3.2 Escena 3D"
+          cp -a "TEMA 4/AA 3.2 Escena 3D/dist/." "public/TEMA 4/AA 3.2 Escena 3D/"
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Subir archivos del sitio
+      - name: Subir archivos
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
-      - name: Publicar en GitHub Pages
+      - name: Publicar sitio
         id: deployment
         uses: actions/deploy-pages@v4
