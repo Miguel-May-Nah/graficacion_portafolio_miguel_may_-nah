@@ -1,28 +1,14 @@
 
-import * as THREE from 'three';
 
-// ======================================
-// 1. OBTENER EL CANVAS
-// ======================================
+import * as THREE from 'three';
 
 const canvas = document.querySelector('#mi-canvas');
 
-if (!canvas) {
-    throw new Error('No se encontró el canvas mi-canvas');
-}
-
-// ======================================
-// 2. CREAR LA ESCENA
-// ======================================
-
+// Crear escena
 const scene = new THREE.Scene();
-
 scene.background = new THREE.Color(0xcce5ff);
 
-// ======================================
-// 3. CREAR LA CÁMARA
-// ======================================
-
+// Crear cámara
 const camera = new THREE.PerspectiveCamera(
     75,
     1,
@@ -30,91 +16,45 @@ const camera = new THREE.PerspectiveCamera(
     1000
 );
 
-camera.position.set(0, 0, 5);
-camera.lookAt(0, 0, 0);
+camera.position.z = 5;
 
-// ======================================
-// 4. CREAR EL RENDERIZADOR
-// ======================================
-
+// Crear renderizador
 const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
     antialias: true
 });
 
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-);
+renderer.setPixelRatio(window.devicePixelRatio);
 
-// ======================================
-// 5. CREAR LA GEOMETRÍA
-// ======================================
-
+// Crear cubo
 const geometry = new THREE.BoxGeometry(2, 2, 2);
 
-// ======================================
-// 6. CREAR EL MATERIAL
-// ======================================
-
 const material = new THREE.MeshBasicMaterial({
-    color: 0x0066ff
+    color: 0xff0000
 });
-
-// ======================================
-// 7. CREAR EL CUBO
-// ======================================
 
 const cube = new THREE.Mesh(geometry, material);
 
 scene.add(cube);
 
-// ======================================
-// 8. AGREGAR BORDES
-// ======================================
+// Ajustar pantalla
+function resize() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
 
-const edgesGeometry = new THREE.EdgesGeometry(geometry);
-
-const edgesMaterial = new THREE.LineBasicMaterial({
-    color: 0xffffff
-});
-
-const edges = new THREE.LineSegments(
-    edgesGeometry,
-    edgesMaterial
-);
-
-cube.add(edges);
-
-// ======================================
-// 9. AJUSTAR EL TAMAÑO
-// ======================================
-
-const contenedor = canvas.parentElement;
-
-function ajustarPantalla() {
-
-    const width = contenedor.clientWidth;
-    const height = contenedor.clientHeight;
-
-    if (width === 0 || height === 0) return;
-
-    camera.aspect = width / height;
-
-    camera.updateProjectionMatrix();
+    if (!width || !height) return;
 
     renderer.setSize(width, height, false);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
 }
 
-ajustarPantalla();
+resize();
+window.addEventListener('resize', resize);
 
-window.addEventListener('resize', ajustarPantalla);
-
-// ======================================
-// 10. ANIMACIÓN
-// ======================================
-
+// Animación
 function animate() {
-
     requestAnimationFrame(animate);
 
     cube.rotation.x += 0.01;
@@ -123,5 +63,4 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-// Iniciar animación
 animate();
