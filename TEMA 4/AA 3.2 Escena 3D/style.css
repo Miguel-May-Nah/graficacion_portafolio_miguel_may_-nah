@@ -15,20 +15,9 @@ body {
 
 header {
     text-align: center;
-    padding: 30px 15px;
+    padding: 30px;
     background: #17263c;
-    border-bottom: 2px solid #345477;
-}
-
-header h1 {
     color: #66c7ff;
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-header p {
-    color: #cbd5e1;
-    font-size: 16px;
 }
 
 .contenedor {
@@ -37,7 +26,6 @@ header p {
     height: 520px;
     margin: 35px auto;
     overflow: hidden;
-    border: 2px solid #345477;
     border-radius: 15px;
     background: #cce5ff;
 }
@@ -55,7 +43,6 @@ header p {
     text-align: center;
     background: #1c2c43;
     border-radius: 12px;
-    border: 1px solid #345477;
 }
 
 .informacion h2 {
@@ -77,18 +64,8 @@ footer {
 }
 
 @media (max-width: 600px) {
-
-    header h1 {
-        font-size: 23px;
-    }
-
     .contenedor {
         width: 95%;
         height: 400px;
     }
-
-    .informacion {
-        width: 95%;
-    }
 }
-
