@@ -1,119 +1,94 @@
 
 
-import * as THREE from 'three';
 
-// ======================================
-// 1. IMPORTAR Y CREAR LA ESCENA
-// ======================================
-
-const canvas = document.querySelector('#mi-canvas');
-
-const scene = new THREE.Scene();
-
-scene.background = new THREE.Color(0xcce5ff);
-
-// ======================================
-// 2. CREAR LA CÁMARA
-// ======================================
-
-const camera = new THREE.PerspectiveCamera(
-    75,
-    canvas.clientWidth / canvas.clientHeight,
-    0.1,
-    1000
-);
-
-camera.position.z = 5;
-
-// ======================================
-// 3. CREAR EL RENDERIZADOR
-// ======================================
-
-const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    antialias: true
-});
-
-renderer.setSize(
-    canvas.clientWidth,
-    canvas.clientHeight,
-    false
-);
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-// ======================================
-// 4. CREAR LA GEOMETRÍA DEL CUBO
-// ======================================
-
-const geometry = new THREE.BoxGeometry(2, 2, 2);
-
-// ======================================
-// 5. CREAR EL MATERIAL
-// ======================================
-
-const material = new THREE.MeshStandardMaterial({
-    color: 0x3399ff,
-    roughness: 0.5,
-    metalness: 0.2
-});
-
-// ======================================
-// 6. CREAR EL OBJETO 3D
-// ======================================
-
-const cube = new THREE.Mesh(geometry, material);
-
-// Agregar el cubo a la escena
-scene.add(cube);
-
-// ======================================
-// 7. AGREGAR ILUMINACIÓN
-// ======================================
-
-const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
-
-scene.add(ambientLight);
-
-const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-
-directionalLight.position.set(3, 4, 5);
-
-scene.add(directionalLight);
-
-// ======================================
-// 8. FUNCIÓN DE ANIMACIÓN
-// ======================================
-
-function animate() {
-
-    // Solicitar el siguiente cuadro de animación
-    requestAnimationFrame(animate);
-
-    // Rotar el cubo sobre los ejes X e Y
-    cube.rotation.x += 0.01;
-    cube.rotation.y += 0.01;
-
-    // Renderizar la escena
-    renderer.render(scene, camera);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-// Iniciar animación
-animate();
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
 
-// ======================================
-// 9. AJUSTAR LA ESCENA AL REDIMENSIONAR
-// ======================================
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: #17263c;
+    border-bottom: 2px solid #345477;
+}
 
-window.addEventListener('resize', () => {
+header h1 {
+    color: #66c7ff;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
 
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
+header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
 
-    camera.aspect = width / height;
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    height: 520px;
+    margin: 35px auto;
+    overflow: hidden;
+    border: 2px solid #345477;
+    border-radius: 15px;
+    background: #cce5ff;
+}
 
-    camera.updateProjectionMatrix();
+#mi-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 
-    renderer.setSize(width, height, false);
+.informacion {
+    max-width: 850px;
+    margin: 20px auto 40px;
+    padding: 25px;
+    text-align: center;
+    background: #1c2c43;
+    border-radius: 12px;
+    border: 1px solid #345477;
+}
 
-});
+.informacion h2 {
+    color: #66c7ff;
+    margin-bottom: 15px;
+}
+
+.informacion p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #17263c;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .contenedor {
+        width: 95%;
+        height: 400px;
+    }
+
+    .informacion {
+        width: 95%;
+    }
+}
