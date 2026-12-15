@@ -1,4 +1,5 @@
 
+
 name: Publicar proyectos de Graficacion
 
 on:
@@ -37,15 +38,26 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar dependencias
+      # COMPILAR AA 3.1 - SEMÁFORO
+      - name: Instalar dependencias AA 3.1
+        working-directory: TEMA 4/AA 3.1 Entorno 3D
+        run: npm install
+
+      - name: Construir AA 3.1
+        working-directory: TEMA 4/AA 3.1 Entorno 3D
+        run: npm run build -- --base=./
+
+      # COMPILAR AA 3.2 - CUBO
+      - name: Instalar dependencias AA 3.2
         working-directory: TEMA 4/AA 3.2 Escena 3D
         run: npm install
 
-      - name: Construir proyecto
+      - name: Construir AA 3.2
         working-directory: TEMA 4/AA 3.2 Escena 3D
-        run: npm run build
+        run: npm run build -- --base=./
 
-      - name: Preparar archivos del sitio
+      # PREPARAR SITIO
+      - name: Preparar archivos
         run: |
           mkdir -p public
           rsync -av \
@@ -56,7 +68,15 @@ jobs:
             --exclude='public' \
             ./ public/
 
-      - name: Copiar proyecto compilado
+      # COPIAR SEMÁFORO
+      - name: Publicar AA 3.1
+        run: |
+          mkdir -p "public/TEMA 4/AA 3.1 Entorno 3D"
+          cp -a "TEMA 4/AA 3.1 Entorno 3D/dist/." \
+            "public/TEMA 4/AA 3.1 Entorno 3D/"
+
+      # COPIAR CUBO
+      - name: Publicar AA 3.2
         run: |
           mkdir -p "public/TEMA 4/AA 3.2 Escena 3D"
           cp -a "TEMA 4/AA 3.2 Escena 3D/dist/." \
@@ -73,4 +93,3 @@ jobs:
       - name: Publicar sitio
         id: deployment
         uses: actions/deploy-pages@v4
-
