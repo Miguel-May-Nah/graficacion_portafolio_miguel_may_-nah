@@ -2,65 +2,64 @@
 
 import * as THREE from 'three';
 
-const canvas = document.querySelector('#mi-canvas');
-
-// Crear escena
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xcce5ff);
 
-// Crear cámara
 const camera = new THREE.PerspectiveCamera(
     75,
-    1,
+    window.innerWidth / window.innerHeight,
     0.1,
     1000
 );
 
 camera.position.z = 5;
 
-// Crear renderizador
+const canvasElement = document.querySelector('#mi-canvas');
+
 const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    antialias: true
+    canvas: canvasElement
 });
 
-renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
 
-// Crear cubo
-const geometry = new THREE.BoxGeometry(2, 2, 2);
+const geometry = new THREE.BoxGeometry(1, 1, 1);
 
 const material = new THREE.MeshBasicMaterial({
-    color: 0xff0000
+    color: 0x00aaff
 });
+
 
 const cube = new THREE.Mesh(geometry, material);
 
+
 scene.add(cube);
 
-// Ajustar pantalla
-function resize() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
 
-    if (!width || !height) return;
+window.addEventListener('resize', () => {
 
-    renderer.setSize(width, height, false);
+    // Actualizar proporción de la cámara
+    camera.aspect = window.innerWidth / window.innerHeight;
 
-    camera.aspect = width / height;
+    // Actualizar la matriz de proyección
     camera.updateProjectionMatrix();
-}
 
-resize();
-window.addEventListener('resize', resize);
+    // Actualizar tamaño del renderizador
+    renderer.setSize(window.innerWidth, window.innerHeight);
 
-// Animación
+});
+
+
 function animate() {
+
     requestAnimationFrame(animate);
 
+    // Rotación del cubo
     cube.rotation.x += 0.01;
     cube.rotation.y += 0.01;
 
+    // Renderizar escena
     renderer.render(scene, camera);
+
 }
+
 
 animate();
