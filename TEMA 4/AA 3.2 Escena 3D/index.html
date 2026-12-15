@@ -2,84 +2,16 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Práctica AA3.2 de Graficación 3D utilizando Three.js">
-
-    <title>AA3.2 - Escena 3D con Three.js</title>
-
-    <!-- Estilos CSS -->
+    <title>AA3.2 - Escena Three.js</title>
     <link rel="stylesheet" href="./style.css">
-
 </head>
-
 <body>
 
-    <!-- ENCABEZADO -->
-    <header>
-        <h1>ESCENA 3D INTERACTIVA</h1>
+    <canvas id="mi-canvas"></canvas>
 
-        <p>
-            Práctica 3.2 - Estructurar la escena en Three.js
-        </p>
-    </header>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <main>
-
-        <!-- ESCENA 3D -->
-        <section class="contenedor">
-
-            <canvas id="mi-canvas"></canvas>
-
-        </section>
-
-        <!-- INFORMACIÓN DEL PROYECTO -->
-        <section class="informacion">
-
-            <h2>Cubo tridimensional</h2>
-
-            <p>
-                En esta práctica se utiliza la biblioteca Three.js
-                para crear una escena tridimensional.
-            </p>
-
-            <p>
-                Se implementa una cámara en perspectiva,
-                un renderizador WebGL, una geometría BoxGeometry
-                y un material para construir un cubo 3D.
-            </p>
-
-            <p>
-                El cubo gira continuamente sobre los ejes X e Y
-                mediante una función de animación utilizando
-                requestAnimationFrame().
-            </p>
-
-        </section>
-
-    </main>
-
-    <!-- PIE DE PÁGINA -->
-    <footer>
-
-        <p>
-            Ingeniería en Sistemas Computacionales | Graficación
-        </p>
-
-        <p>
-            Práctica AA3.2 - Three.js
-        </p>
-
-    </footer>
-
-    <!-- ARCHIVO PRINCIPAL DE JAVASCRIPT -->
     <script type="module" src="./main.js"></script>
-
 </body>
-
 </html>
