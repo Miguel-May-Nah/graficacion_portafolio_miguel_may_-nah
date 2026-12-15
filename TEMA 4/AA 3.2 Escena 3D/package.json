@@ -1,16 +1,14 @@
 
 {
-  "name": "3.2-escena",
+  "name": "aa32-escena-3d",
   "version": "1.0.0",
   "description": "Practica AA3.2 - Escena Three.js",
+  "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
     "three": "^0.187.0"
   },
