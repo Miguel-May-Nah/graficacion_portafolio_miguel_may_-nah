@@ -1,11 +1,16 @@
 
 
 
+
 import * as THREE from 'three';
 
-const scene = new THREE.Scene();
+const canvasElement = document.querySelector('#mi-canvas');
 
-// Fondo oscuro
+if (!canvasElement) {
+    throw new Error('No se encontró el canvas con id mi-canvas');
+}
+
+const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x15152e);
 
 const camera = new THREE.PerspectiveCamera(
@@ -17,8 +22,6 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.z = 5;
 
-const canvasElement = document.querySelector('#mi-canvas');
-
 const renderer = new THREE.WebGLRenderer({
     canvas: canvasElement,
     antialias: true
@@ -26,33 +29,24 @@ const renderer = new THREE.WebGLRenderer({
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 
-// Crear geometría del cubo
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 
-// Nuevo color morado
 const material = new THREE.MeshBasicMaterial({
     color: 0x9933ff
 });
 
-// Crear cubo
 const cube = new THREE.Mesh(geometry, material);
 
 scene.add(cube);
 
-// Ajustar pantalla
 window.addEventListener('resize', () => {
-
     camera.aspect = window.innerWidth / window.innerHeight;
-
     camera.updateProjectionMatrix();
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-
 });
 
-// Animación
 function animate() {
-
     requestAnimationFrame(animate);
 
     cube.rotation.x += 0.01;
