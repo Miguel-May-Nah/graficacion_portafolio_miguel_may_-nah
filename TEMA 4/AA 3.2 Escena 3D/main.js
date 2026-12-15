@@ -2,13 +2,10 @@
 
 
 
+
 import * as THREE from 'three';
 
-const canvasElement = document.querySelector('#mi-canvas');
-
-if (!canvasElement) {
-    throw new Error('No se encontró el canvas con id mi-canvas');
-}
+console.log("Three.js se está ejecutando");
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x15152e);
@@ -22,29 +19,24 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.z = 5;
 
+const canvas = document.querySelector('#mi-canvas');
+
 const renderer = new THREE.WebGLRenderer({
-    canvas: canvasElement,
+    canvas: canvas,
     antialias: true
 });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 
-const geometry = new THREE.BoxGeometry(1, 1, 1);
+const geometry = new THREE.BoxGeometry(2, 2, 2);
 
 const material = new THREE.MeshBasicMaterial({
-    color: 0x9933ff
+    color: 0xff0000
 });
 
 const cube = new THREE.Mesh(geometry, material);
 
 scene.add(cube);
-
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
 
 function animate() {
     requestAnimationFrame(animate);
@@ -56,3 +48,9 @@ function animate() {
 }
 
 animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
