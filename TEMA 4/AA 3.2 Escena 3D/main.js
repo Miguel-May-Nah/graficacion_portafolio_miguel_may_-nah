@@ -1,13 +1,11 @@
 
-
 import * as THREE from 'three';
 
-// Crear escena
+// ESCENA
 const scene = new THREE.Scene();
-
 scene.background = new THREE.Color(0x15152e);
 
-// Crear cámara
+// CÁMARA
 const camera = new THREE.PerspectiveCamera(
     75,
     window.innerWidth / window.innerHeight,
@@ -15,58 +13,51 @@ const camera = new THREE.PerspectiveCamera(
     1000
 );
 
-camera.position.z = 5;
+camera.position.set(0, 0, 5);
 
-// Obtener canvas
-const canvasElement = document.querySelector('#mi-canvas');
+// RENDERIZADOR
+const canvas = document.querySelector('#mi-canvas');
 
-// Crear renderizador
 const renderer = new THREE.WebGLRenderer({
-    canvas: canvasElement,
+    canvas: canvas,
     antialias: true
 });
 
 renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-// Crear geometría del cubo
-const geometry = new THREE.BoxGeometry(1, 1, 1);
+// CUBO 3D
+const geometry = new THREE.BoxGeometry(2, 2, 2);
 
-// Crear material morado
 const material = new THREE.MeshBasicMaterial({
-    color: 0x9933ff
+    color: 0xff3333,
+    wireframe: false
 });
 
-// Crear cubo
 const cube = new THREE.Mesh(geometry, material);
 
-// Agregar cubo a la escena
 scene.add(cube);
 
-// Ajustar pantalla
-window.addEventListener('resize', () => {
+// LUZ
+const light = new THREE.AmbientLight(0xffffff, 1);
+scene.add(light);
 
-    camera.aspect = window.innerWidth / window.innerHeight;
-
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-});
-
-// Animación
+// ANIMACIÓN
 function animate() {
-
     requestAnimationFrame(animate);
 
     cube.rotation.x += 0.01;
     cube.rotation.y += 0.01;
 
     renderer.render(scene, camera);
-
 }
 
-// Iniciar animación
 animate();
 
+// AJUSTAR PANTALLA
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
 
-animate();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
