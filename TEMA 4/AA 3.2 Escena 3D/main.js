@@ -23,12 +23,15 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 const geometry = new THREE.BoxGeometry(1, 1, 1);
 
 const material = new THREE.MeshBasicMaterial({
-    color: 0x9933ff
+    color: 0x00aaff
 });
+
 
 const cube = new THREE.Mesh(geometry, material);
 
+
 scene.add(cube);
+
 
 window.addEventListener('resize', () => {
 
@@ -43,6 +46,7 @@ window.addEventListener('resize', () => {
 
 });
 
+
 function animate() {
 
     requestAnimationFrame(animate);
@@ -55,5 +59,6 @@ function animate() {
     renderer.render(scene, camera);
 
 }
+
 
 animate();
